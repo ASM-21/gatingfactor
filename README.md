@@ -20,6 +20,13 @@ close.
 | 3 tariff design | which rate structure the utility picked | 69 point bill swing on one customer |
 | 6 carbon-aware dispatch | which carbon signal the controller reads | sign flip: -2.9% becomes +10.5% |
 
+> **Read this before quoting tracks 2 or 6.** Tracks 2, 3 and 6 continue in
+> [screenblind](https://github.com/ASM-21/screenblind), which re-tests each
+> headline against a sampled population instead of a few hand-picked cases.
+> Track 2's direction held, but its spread came from three hand-picked feeders
+> and is much wider across the sampled population. Track 6's sign flip holds
+> for PJM and does not hold for every grid. screenblind has the current numbers.
+
 Full numbered argument with scope conditions and falsification criteria:
 **[FINDINGS.md](FINDINGS.md)**.
 
