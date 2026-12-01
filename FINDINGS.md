@@ -10,11 +10,11 @@ figure here drifts from the committed results.
 
 Distributed energy resources are usually discussed as a control problem: how
 well does the scheduler dispatch, how smart is the inverter, how good is the
-forecast. Four independent studies here, each with its own data and method,
+forecast. Five independent studies here, each with its own data and method,
 converge on the same structural answer.
 
 **What gates a DER project's value is its context, not the sophistication of
-the control layered on top.** Across all four tracks, the context variable
+the control layered on top.** Across all five tracks, the context variable
 dominates by a margin that control improvements cannot close:
 
 | Track | Context variable | Spread it produces |
@@ -22,6 +22,7 @@ dominates by a margin that control improvements cannot close:
 | 1 | whether the project survives the queue at all | 68.0% withdraw vs 23.8% complete in PJM |
 | 2 | which feeder it connects to | 5.7x to 17.1x gap between screen and physics |
 | 3 | which rate structure the utility picked | 69 percentage point swing on one customer |
+| 4 | which zone it sits in, and which capacity regime it lands in | zone mean LMP spread of $7.23/MWh; one capacity auction moved 9.33x |
 | 6 | which carbon signal the controller reads | sign flip: -2.9% becomes +10.5% |
 
 This is not a claim that control does not matter. It is a claim about
@@ -35,7 +36,7 @@ as given is working on the wrong variable.
 
 These bound every number below. They are stated once here rather than repeated.
 
-1. **Region.** Tracks 1 and 6 are PJM-specific in their headline numbers.
+1. **Region.** Tracks 1, 4 and 6 are PJM-specific in their headline numbers.
    Track 1 reports all nine US balancing areas but the PPL and PJM cuts are
    the ones emphasized. Nothing here establishes behavior in other RTOs.
 2. **Synthetic models where stated.** Track 2's feeders and track 3's load
@@ -49,7 +50,12 @@ These bound every number below. They are stated once here rather than repeated.
    small hand-picked set of archetypes. Direction is better supported than
    magnitude. See "Known weaknesses" below.
 5. **Point-in-time data.** LBNL Queued Up runs through end of 2024; CarbonCast
-   covers 2020-2021; the PJM queue snapshot is a single 2026-05-05 export.
+   covers 2020-2021; the PJM queue snapshot is a single 2026-05-05 export;
+   track 4's prices are day-ahead zonal LMP for 2017 to 2021 and the ten Base
+   Residual Auctions for 2018/19 through 2027/28.
+6. **Mirrored public data.** pjm.com, emp.lbl.gov and puc.pa.gov were not
+   reachable from the build environment. Each dataset taken from a public
+   GitHub copy instead is named, with its commit, in NOTICE.
 
 ---
 
@@ -244,6 +250,73 @@ units contradicts the overnight peak.
 
 ---
 
+## 8. The locational part of the energy price is mostly congestion, earned in few hours
+
+**Claim.** Across PJM's 20 load zones, 2017 to 2021, congestion is a median
+**81.1%** of the locational part of day-ahead LMP (mean absolute congestion
+over mean absolute congestion plus loss), and no less than **61.0%** in any
+zone. In the median zone the largest **10.5%** of hours carry half of all
+absolute congestion, and the top 5% of hours carry **34.1%** of it. The zone
+ranking is persistent: year-over-year Spearman rank correlation of zone mean
+congestion runs from **0.85 to 0.97**.
+
+**Why it matters.** Which zone a DER sits in moves its average energy value by
+up to **$7.23/MWh** (highest minus lowest zone mean LMP), about **24%** of the
+mean system energy price, and most of that difference is collected in a small
+minority of hours. Zone is a stable, first-order term; a dispatch strategy
+that ignores the few congested hours forgoes most of it.
+
+**Scope.** Day-ahead only. Zonal prices average many buses, so this is a floor
+on how concentrated congestion is at a single node. 2017 to 2021 predates
+recent large-load growth and includes the 2020 demand dip; 2021 runs through
+November.
+
+**Prior art.** This corroborates rather than discovers. PJM's Independent
+Market Monitor (Monitoring Analytics) decomposes LMP into energy, congestion
+and loss components by zone in every annual *State of the Market Report for
+PJM*. Those reports could not be read from the build environment, so the
+figures here were not checked against them line by line.
+
+**Falsified if.** Real-time or nodal data over the same period show half of
+absolute congestion spread over more than a fifth of hours in most zones, or a
+later five-year window shows year-over-year zone rank correlation below 0.5.
+
+**Code.** `pjm-market-tools/pjmmkt/congestion.py`.
+
+---
+
+## 9. A history-only forecast of the capacity price misses the moves that matter
+
+**Claim.** Scored one Base Residual Auction at a time on the RTO clearing price,
+using only earlier auctions, persistence is off by a median factor of
+**1.46x** and missed 2025/26 by **9.33x**. An 80% range built from every earlier
+year-over-year change contained the actual price in **4 of 6** auctions it could
+be scored on, and both misses were the large moves (2022/23 down, 2025/26 up).
+In **8 of 10** delivery years at least one zone cleared above the RTO price, by
+up to **3.33x**.
+
+**Why no forecast is published.** The 2026/27 and 2027/28 prices were set at a
+FERC-approved cap, per PJM's own announcement, not by the supply and demand the
+earlier history reflects. A range fitted to ten auctions under changing rules
+describes a different market than the next auction.
+
+**Scope.** Ten auctions is a short series; six scored ranges cannot establish
+or reject calibration. Base Residual Auction prices only.
+
+**Prior art.** Capacity price drivers are analyzed directly in the periodic
+reviews of PJM's Variable Resource Requirement curve (for example Brattle's
+2022 study for PJM) and in the New Jersey BPU's 2026 investigation of PJM's
+capacity market. This finding only measures how far price history alone gets
+without that market-design analysis.
+
+**Falsified if.** A history-only method, fixed before the 2028/29 auction and
+scored the same way, contains the next several results at close to its stated
+rate across a rule change.
+
+**Code.** `pjm-market-tools/pjmmkt/rpm.py`.
+
+---
+
 ## Retracted
 
 Every superseded claim in the repository is listed here, and each is also
@@ -301,5 +374,8 @@ treating withdrawal as a competing risk leaves no median at all.
   the screen binding above the physical limit.
 - Track 3: real metered load shapes replacing the synthetic archetypes, and a
   filed tariff replacing the representative rate levels.
+- Track 4: nodal or real-time LMP showing congestion spread evenly across
+  hours, or a history-only capacity price method that holds its stated coverage
+  through a rule change.
 - Track 6: measured marginal dispatch response for PJM, or interchange-adjusted
   generation data, replacing the system-level regression.

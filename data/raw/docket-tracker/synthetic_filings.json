@@ -1,0 +1,69 @@
+{
+  "_notice": "SYNTHETIC FIXTURE. Every filing below is invented to exercise the tracker's code paths. Docket numbers use a SYN- prefix that no commission uses, filers are placeholders, and no text is copied from any real filing.",
+  "filings": [
+    {
+      "docket_number": "SYN-2026-0001",
+      "filing_date": "2026-11-16",
+      "title": "Proposed rulemaking on small generator interconnection procedures",
+      "filer": "Example Commission Staff",
+      "document_url": "https://example.invalid/SYN-2026-0001/notice.pdf",
+      "text": "The Commission proposes to revise its small generator interconnection procedures. Comments are due within 60 days of publication. The proposal would add a supplemental review screen for projects that fail the initial screens."
+    },
+    {
+      "docket_number": "SYN-2026-0001",
+      "filing_date": "2026-11-16",
+      "title": "Proposed rulemaking on small generator interconnection procedures",
+      "filer": "Example Commission Staff",
+      "document_url": "https://example.invalid/SYN-2026-0001/notice.pdf",
+      "text": "Duplicate row: same docket, date and title as the row above. The store must keep only one."
+    },
+    {
+      "docket_number": "SYN-2026-0001",
+      "filing_date": "2026-11-16",
+      "title": "Certificate of service",
+      "filer": "Example Commission Staff",
+      "document_url": "https://example.invalid/SYN-2026-0001/cos.pdf",
+      "text": null
+    },
+    {
+      "docket_number": "SYN-2026-0002",
+      "filing_date": "2026-11-17",
+      "title": "Supplement to retail tariff",
+      "filer": "Example Distribution Company",
+      "document_url": "https://example.invalid/SYN-2026-0002/supplement.pdf",
+      "text": null
+    },
+    {
+      "docket_number": "SYN-2026-0003",
+      "filing_date": "2026-11-18",
+      "title": "Comments of an example solar developer",
+      "filer": "Example Solar Developer LLC",
+      "document_url": "https://example.invalid/SYN-2026-0003/comments.pdf",
+      "text": "We support the proposal. Customer-sited DERs should be studied on the feeder they connect to. Hosting capacity maps should be refreshed at least quarterly."
+    },
+    {
+      "docket_number": "SYN-2026-0004",
+      "filing_date": "2026-11-19",
+      "title": "Secretarial letter regarding procedural order",
+      "filer": "Example Commission Staff",
+      "document_url": "https://example.invalid/SYN-2026-0004/letter.pdf",
+      "text": "The order considered under this docket is procedural. Parties shall file under the schedule set out below."
+    },
+    {
+      "docket_number": "SYN-2026-0005",
+      "filing_date": "2026-11-20",
+      "title": "Petition concerning net metering credits",
+      "filer": "Example Consumer Advocate",
+      "document_url": "https://example.invalid/SYN-2026-0005/petition.pdf",
+      "text": "The petitioner asks the Commission to open an investigation. This sentence names no tracked term."
+    },
+    {
+      "docket_number": "SYN-2026-0006",
+      "filing_date": "2026-11-09",
+      "title": "Interconnection queue status report",
+      "filer": "Example Distribution Company",
+      "document_url": "https://example.invalid/SYN-2026-0006/report.pdf",
+      "text": "This interconnection status report covers the prior quarter."
+    }
+  ]
+}

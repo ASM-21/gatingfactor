@@ -4,11 +4,11 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Citation](https://img.shields.io/badge/cite-CITATION.cff-green.svg)](CITATION.cff)
 
-**What actually gates distributed energy resource value: four studies of
-interconnection queues, hosting capacity screens, retail rate structures, and
-grid carbon signals.**
+**What actually gates distributed energy resource value: five studies of
+interconnection queues, hosting capacity screens, retail rate structures, PJM
+market prices, and grid carbon signals, plus a utility docket tracker.**
 
-DER is usually discussed as a control problem. Four independent studies here,
+DER is usually discussed as a control problem. Five independent studies here,
 each with its own data and method, land on the same structural answer: the
 context a project sits in dominates the control layered on top, and it is not
 close.
@@ -18,6 +18,7 @@ close.
 | 1 interconnection queues | whether the project survives the queue | 68% withdraw vs 24% complete in PJM |
 | 2 hosting capacity | which feeder it connects to | 5.7x to 17.1x gap between screen and physics |
 | 3 tariff design | which rate structure the utility picked | 69 point bill swing on one customer |
+| 4 PJM market prices | which zone it sits in, which capacity regime it lands in | half of congestion in 10.5% of hours; one auction moved 9.33x |
 | 6 carbon-aware dispatch | which carbon signal the controller reads | sign flip: -2.9% becomes +10.5% |
 
 > **Read this before quoting tracks 2 or 6.** Tracks 2, 3 and 6 continue in
@@ -40,8 +41,8 @@ Full numbered argument with scope conditions and falsification criteria:
 
 ```bash
 pip install -r requirements.txt
-make test                       # 155 tests
-make claims                     # 170 prose checks, recomputed from results
+make test                       # 191 tests
+make claims                     # 245 prose checks, recomputed from results
 make report                     # regenerate every figure and table
 make dashboard                  # tariff-explorer Streamlit app
 ```
@@ -82,16 +83,17 @@ green run.
 | 1 | `interconnection-analytics` | **Complete** | LBNL Queued Up 2025, 36,441 real requests. 32 tests, 6 figures |
 | 2 | `hosting-capacity-sim` | **Complete** | pandapower, 3 synthetic feeder archetypes. 41 tests, 5 figures |
 | 3 | `tariff-explorer` | **Complete** | 5 structures x 5 archetypes, Streamlit app. 27 tests, 4 figures |
-| 4 | `pjm-market-tools` | Not built | Blocked: needs PJM Data Miner LMP and RPM auction data |
-| 5 | `docket-tracker` | Not built | Blocked: needs the PA PUC e-filing site |
+| 4 | `pjm-market-tools` | **Complete** | Real PJM zonal LMP 2017-2021 and 10 capacity auctions, from public mirrors. 18 tests, 4 figures |
+| 5 | `docket-tracker` | **Built, not validated** | Tool runs on a synthetic fixture; the PA PUC adapter is not written. 18 tests |
 | 6 | `carbon-aware-der` | **Complete** | Real PJM carbon data, MILP dispatch. 35 tests, 6 figures |
 
 **The blocker, stated once.** `pjm.com` and `puc.pa.gov` return HTTP 403 at the
-egress proxy of the environment this was built in, so tracks 4 and 5 cannot be
-validated against real data. They carry status READMEs describing exactly what
-to fetch and the target schema, rather than fabricated ingest code. Tracks 1
-and 6 were unblocked by finding their primary sources mirrored on GitHub, which
-is documented per track and in [NOTICE](NOTICE).
+egress proxy of the environment this was built in. Tracks 1, 4 and 6 were
+unblocked by finding their primary sources redistributed unmodified on GitHub,
+which is documented per track and in [NOTICE](NOTICE). Track 5 has no such
+copy: the docket tracker is built and tested end to end on a clearly labeled
+synthetic fixture, and its Pennsylvania PUC adapter refuses to run rather than
+parse a page structure nobody has seen.
 
 ## Findings
 
@@ -125,6 +127,21 @@ offsets 83.3% of annual energy but only 4.9% of peak, because the net peak
 lands at 20:00 when PV output is zero. Load factor predicts demand-charge
 impact at only r = -0.59, with solar the outlier precisely because net metering
 decouples energy from peak.
+
+**PJM market prices (track 4).** Across PJM's 20 load zones, 2017 to 2021,
+congestion is a median 81.1% of the locational part of day-ahead LMP, and in
+the median zone the largest 10.5% of hours carry half of it. Zone rankings
+barely move year to year, and the spread between the highest and lowest zone
+mean LMP is $7.23/MWh. On capacity, a history-only forecast of the RTO auction
+price missed 2025/26 by 9.33x, and the two most recent auctions cleared at a
+FERC-approved cap rather than at anything the history could predict, so no
+forecast is published. Both results corroborate the market monitor's published
+work rather than discover anything new.
+
+**Docket tracker (track 5).** A tool, not a study. It reads filings politely
+(robots.txt, ten seconds between requests), matches interconnection and tariff
+terms, quotes rather than invents its summaries, and writes a weekly digest.
+For personal awareness only, not for filing deadlines or legal reliance.
 
 **Carbon-aware DER (track 6).** Which carbon signal a controller reads matters
 more than how well it optimizes. Scheduling a home battery and EV against PJM's
@@ -181,7 +198,7 @@ gatingfactor/
   data/processed/           derived parquet, regenerated by `make report`
   outputs/<track>/          figures, CSVs, summaries
   shared/                   paths, units, plotting theme, cached I/O, load shapes
-  tests/                    155 tests: 135 across the four tracks, 20 on the guards
+  tests/                    191 tests: 171 across the six tracks, 20 on the guards
   tools/check_claims.py     prose guard: recomputes every quoted figure
   <track>/                  one directory per track, each with its own README
 ```

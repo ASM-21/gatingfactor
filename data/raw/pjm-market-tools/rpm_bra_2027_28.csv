@@ -1,0 +1,33 @@
+# PJM RPM Base Residual Auction, delivery year 2027/28.
+# Source: PJM Inside Lines, "PJM Auction Procures 134,479 MW of Generation
+#   Resources", Dec. 17, 2025,
+#   https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/
+#   "The price came in at the FERC-approved cap, $333.44/MW-day (UCAP) for the
+#   entire PJM footprint". One price for every zone, so every row is lda=RTO.
+# pjm.com was not reachable from the build environment; the announcement text
+# was read from a public archived copy at github.com/jwt625/PlayGround
+# (20260225_grid/references/md/pjm_2027_2028_bra.md, retrieved by that repo
+# 2026-03-01). Only the clearing price is taken from it.
+# The final zonal price is left blank: the 2027/28 incremental auctions had not
+# all run when this file was written.
+delivery_year,dy_start,dy_end,zone,lda,bra_price_per_mw_day,final_zonal_capacity_price_per_mw_day,source_url,bra_source_url,final_price_as_of,notes
+2027/28,2027-06-01,2028-05-31,AECO,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,AEP,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,APS,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,ATSI,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,BGE,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,COMED,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,DAY,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,DEOK,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,DOM,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,DPL,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,DUQ,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,EKPC,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,JCPL,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,METED,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,PECO,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,PENELEC,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,PEPCO,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,PPL,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,PSEG,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap
+2027/28,2027-06-01,2028-05-31,RECO,RTO,333.44,,,https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/,,price at FERC-approved cap

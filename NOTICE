@@ -49,6 +49,51 @@ THIRD-PARTY DATA REDISTRIBUTED IN THIS REPOSITORY
 
    Used by: interconnection-analytics.
 
+4. PJM day-ahead hourly zonal LMP (energy, congestion and loss components),
+   January 2017 through November 2021
+   File: data/raw/pjm-market-tools/zonal_da_lmp_2017_2021.parquet
+   Original source: PJM Data Miner, da_hrl_lmps feed (type ZONE)
+   Obtained from: COVID-EMDA (Texas A&M University),
+           https://github.com/tamu-engineering-research/COVID-EMDA
+           commit f066e2d89d4581ec1cab224402d94ee35713915d,
+           directory data_source/pjm/lmp
+   License of the redistributing repository: MIT
+   The extract keeps PJM's published values exactly (stored as integer
+   micro-dollars per MWh, lossless at Data Miner's six decimals) and drops
+   only columns this repository does not use. PJM is the authoritative
+   source; pjm.com was not reachable from the build environment.
+
+   Used by: pjm-market-tools.
+
+5. PJM RPM Base Residual Auction clearing prices and final zonal capacity
+   prices, delivery years 2018/19 through 2026/27
+   File: data/raw/pjm-market-tools/rpm_capacity_prices.csv
+   Original source: PJM RPM auction result workbooks (per-row source URLs
+           are kept in the file)
+   Obtained from: Switchbox, rate-design-platform,
+           https://github.com/switchbox-data/rate-design-platform
+           commit f724f44ce525d7eed43579cc7f1b5aff7b15e882,
+           file data/pjm/capacity/rpm/rpm_capacity_prices.csv
+   License of the redistributing repository: MIT
+   Copied verbatim.
+
+   Used by: pjm-market-tools.
+
+6. PJM RPM Base Residual Auction clearing price, delivery year 2027/28
+   File: data/raw/pjm-market-tools/rpm_bra_2027_28.csv
+   Original source: PJM Inside Lines, "PJM Auction Procures 134,479 MW of
+           Generation Resources", December 17, 2025
+   Read from a public archived copy of that announcement in
+   https://github.com/jwt625/PlayGround. Only the single published clearing
+   price is taken; the file header quotes the sentence it comes from.
+
+   Used by: pjm-market-tools.
+
+7. docket-tracker fixture
+   File: data/raw/docket-tracker/synthetic_filings.json
+   Synthetic. Written for this repository; it contains no text from any real
+   commission filing.
+
 --------------------------------------------------------------------------
 
 No data in this repository originates from any utility's internal,

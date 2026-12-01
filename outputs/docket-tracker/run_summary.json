@@ -1,0 +1,10 @@
+{
+  "seen": 8,
+  "matched": 6,
+  "added": 5,
+  "added_on_rerun": 0,
+  "stored": 5,
+  "min_seconds_between_requests": 10.0,
+  "digest_start": "2026-11-16",
+  "digest_end": "2026-11-22"
+}

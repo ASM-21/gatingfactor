@@ -290,6 +290,139 @@ def t3_ev_demand() -> float:
     return _rn_change("ev_home", "demand")
 
 
+# track 4
+def _t4() -> dict:
+    return _json("pjm-market-tools", "headline")
+
+
+def _zones() -> pd.DataFrame:
+    return _parquet("pjm-market-tools", "zone_summary")
+
+
+def t4_lmp_hours() -> float:
+    return float(_zones().hours.max())
+
+
+def t4_lmp_zones() -> float:
+    return float(len(_zones()))
+
+
+def t4_median_congestion_share() -> float:
+    return float(100 * _zones().congestion_share_of_basis.median())
+
+
+def t4_min_congestion_share() -> float:
+    return float(100 * _zones().congestion_share_of_basis.min())
+
+
+def t4_median_hours_for_half() -> float:
+    return float(100 * _zones().hours_for_half_congestion.median())
+
+
+def t4_median_top5_share() -> float:
+    return float(100 * _zones().top5pct_hours_congestion_share.median())
+
+
+def _rank() -> pd.DataFrame:
+    return _parquet("pjm-market-tools", "rank_stability")
+
+
+def t4_rank_rho_min() -> float:
+    return float(_rank().spearman_rho.min())
+
+
+def t4_rank_rho_max() -> float:
+    return float(_rank().spearman_rho.max())
+
+
+def t4_year_pairs_with_sign_change() -> float:
+    return float((_rank().zones_changing_sign > 0).sum())
+
+
+def t4_year_pairs() -> float:
+    return float(len(_rank()))
+
+
+def t4_location_spread() -> float:
+    z = _zones()
+    return float(z.mean_lmp.max() - z.mean_lmp.min())
+
+
+def t4_location_spread_share() -> float:
+    z = _zones()
+    return float(100 * (z.mean_lmp.max() - z.mean_lmp.min()) / z.mean_energy.mean())
+
+
+def _lda() -> pd.DataFrame:
+    return _parquet("pjm-market-tools", "lda_separation")
+
+
+def t4_rpm_years() -> float:
+    return float(len(_lda()))
+
+
+def t4_years_zone_above_rto() -> float:
+    return float((_lda().zones_above_rto > 0).sum())
+
+
+def t4_max_zone_ratio() -> float:
+    return float(_lda().max_ratio_to_rto.max())
+
+
+def _rto_price(dy_start: int) -> Callable[[], float]:
+    def f() -> float:
+        d = _lda()
+        return float(d.loc[d.dy_start_year == dy_start, "rto_price"].iloc[0])
+
+    return f
+
+
+def _bt() -> pd.DataFrame:
+    return _parquet("pjm-market-tools", "rpm_backtest")
+
+
+def t4_median_persistence_error() -> float:
+    return float(np.exp(_bt().abs_log_error.median()))
+
+
+def t4_worst_persistence_ratio_2025() -> float:
+    b = _bt()
+    row = b[b.target_year == 2025].iloc[0]
+    worst = b.loc[b.abs_log_error.idxmax()]
+    assert int(worst.target_year) == 2025, "worst persistence miss is no longer 2025/26"
+    return float(row.actual / row.persistence)
+
+
+def t4_ranges_scored() -> float:
+    return float(_bt().inside.notna().sum())
+
+
+def t4_ranges_containing() -> float:
+    return float(_bt().inside.dropna().astype(bool).sum())
+
+
+def t4_headline_consistent() -> float:
+    """headline.json and the parquets must agree; returns the worst gap."""
+    h = _t4()
+    pairs = [
+        (h["median_congestion_share_of_basis"] * 100, t4_median_congestion_share()),
+        (h["median_hours_for_half_congestion"] * 100, t4_median_hours_for_half()),
+        (h["rpm_max_zone_ratio"], t4_max_zone_ratio()),
+        (h["backtest_ranges_containing_actual"], t4_ranges_containing()),
+        (h["backtest_median_persistence_error_factor"], t4_median_persistence_error()),
+    ]
+    return float(max(abs(a - b) for a, b in pairs))
+
+
+# track 5
+def t5_min_seconds() -> float:
+    return float(_json("docket-tracker", "run_summary")["min_seconds_between_requests"])
+
+
+def t5_rerun_added() -> float:
+    return float(_json("docket-tracker", "run_summary")["added_on_rerun"])
+
+
 # track 6
 def _sig() -> dict:
     return _json("carbon-aware-der", "signal_comparison")
@@ -370,6 +503,8 @@ R_ROOT = "README.md"
 R_T1 = "interconnection-analytics/README.md"
 R_T2 = "hosting-capacity-sim/README.md"
 R_T3 = "tariff-explorer/README.md"
+R_T4 = "pjm-market-tools/README.md"
+R_T5 = "docket-tracker/README.md"
 R_T6 = "carbon-aware-der/README.md"
 R_FIND = "FINDINGS.md"
 
@@ -425,6 +560,62 @@ CLAIMS: list[Claim] = [
     Claim(R_T3, "+28.8%", t3_ev_demand, 28.76, 0.05),
     Claim(R_FIND, "+36.2%", t3_solar_demand, 36.24, 0.05),
     Claim(R_ROOT, "-32.6%", t3_solar_tou, -32.60, 0.05),
+    # --- track 4 ---
+    Claim(R_T4, "43,080 hours", t4_lmp_hours, 43080, 0.0),
+    Claim(R_T4, "20 load zones", t4_lmp_zones, 20, 0.0),
+    Claim(R_T4, "median **81.1%**", t4_median_congestion_share, 81.08, 0.05),
+    Claim(R_T4, "less than **61.0%**", t4_min_congestion_share, 61.02, 0.05),
+    Claim(R_T4, "largest **10.5%**", t4_median_hours_for_half, 10.47, 0.05),
+    Claim(R_T4, "carry **34.1%** of it", t4_median_top5_share, 34.14, 0.05),
+    Claim(R_T4, "**0.85 to 0.97**", t4_rank_rho_min, 0.847, 0.005),
+    Claim(R_T4, "**0.85 to 0.97**", t4_rank_rho_max, 0.974, 0.005),
+    Claim(R_T4, "in only one of the four year pairs", t4_year_pairs_with_sign_change, 1, 0.0),
+    Claim(R_T4, "in only one of the four year pairs", t4_year_pairs, 4, 0.0),
+    Claim(R_T4, "**$7.23/MWh**", t4_location_spread, 7.231, 0.005),
+    Claim(R_T4, "about **24%**", t4_location_spread_share, 24.37, 0.5),
+    Claim(R_T4, "| RTO | 164.77 |", _rto_price(2018), 164.77, 1e-6),
+    Claim(R_T4, "| 100.00 |", _rto_price(2019), 100.00, 1e-6),
+    Claim(R_T4, "| 76.53 |", _rto_price(2020), 76.53, 1e-6),
+    Claim(R_T4, "| 140.00 |", _rto_price(2021), 140.00, 1e-6),
+    Claim(R_T4, "| 50.00 |", _rto_price(2022), 50.00, 1e-6),
+    Claim(R_T4, "| 34.13 |", _rto_price(2023), 34.13, 1e-6),
+    Claim(R_T4, "| 28.92 |", _rto_price(2024), 28.92, 1e-6),
+    Claim(R_T4, "| 269.92 |", _rto_price(2025), 269.92, 1e-6),
+    Claim(R_T4, "| 329.17 |", _rto_price(2026), 329.17, 1e-6),
+    Claim(R_T4, "| 333.44 |", _rto_price(2027), 333.44, 1e-6),
+    Claim(R_T4, "**1.46x**", t4_median_persistence_error, 1.465, 0.005),
+    Claim(R_T4, "**9.33x**", t4_worst_persistence_ratio_2025, 9.333, 0.005),
+    Claim(R_T4, "**4 of 6**", t4_ranges_containing, 4, 0.0),
+    Claim(R_T4, "**4 of 6**", t4_ranges_scored, 6, 0.0),
+    Claim(R_T4, "**8 of 10**", t4_years_zone_above_rto, 8, 0.0),
+    Claim(R_T4, "**8 of 10**", t4_rpm_years, 10, 0.0),
+    Claim(R_T4, "**3.33x**", t4_max_zone_ratio, 3.328, 0.005),
+    Claim(R_T4, "**3.33x**", t4_headline_consistent, 0.0, 1e-9),
+    Claim(R_FIND, "median **81.1%**", t4_median_congestion_share, 81.08, 0.05),
+    Claim(R_FIND, "less than **61.0%**", t4_min_congestion_share, 61.02, 0.05),
+    Claim(R_FIND, "largest **10.5%**", t4_median_hours_for_half, 10.47, 0.05),
+    Claim(R_FIND, "carry **34.1%** of it", t4_median_top5_share, 34.14, 0.05),
+    Claim(R_FIND, "**0.85 to 0.97**", t4_rank_rho_min, 0.847, 0.005),
+    Claim(R_FIND, "**0.85 to 0.97**", t4_rank_rho_max, 0.974, 0.005),
+    Claim(R_FIND, "**$7.23/MWh**", t4_location_spread, 7.231, 0.005),
+    Claim(R_FIND, "spread of $7.23/MWh", t4_location_spread, 7.231, 0.005),
+    Claim(R_FIND, "about **24%**", t4_location_spread_share, 24.37, 0.5),
+    Claim(R_FIND, "**1.46x**", t4_median_persistence_error, 1.465, 0.005),
+    Claim(R_FIND, "**9.33x**", t4_worst_persistence_ratio_2025, 9.333, 0.005),
+    Claim(R_FIND, "moved 9.33x", t4_worst_persistence_ratio_2025, 9.333, 0.005),
+    Claim(R_FIND, "**4 of 6**", t4_ranges_containing, 4, 0.0),
+    Claim(R_FIND, "**8 of 10**", t4_years_zone_above_rto, 8, 0.0),
+    Claim(R_FIND, "**3.33x**", t4_max_zone_ratio, 3.328, 0.005),
+    Claim(R_ROOT, "median 81.1%", t4_median_congestion_share, 81.08, 0.05),
+    Claim(R_ROOT, "largest 10.5% of hours", t4_median_hours_for_half, 10.47, 0.05),
+    Claim(R_ROOT, "half of congestion in 10.5% of hours", t4_median_hours_for_half, 10.47, 0.05),
+    Claim(R_ROOT, "is $7.23/MWh", t4_location_spread, 7.231, 0.005),
+    Claim(R_ROOT, "2025/26 by 9.33x", t4_worst_persistence_ratio_2025, 9.333, 0.005),
+    Claim(R_ROOT, "one auction moved 9.33x", t4_worst_persistence_ratio_2025, 9.333, 0.005),
+    # --- track 5 ---
+    Claim(R_T5, "at least 10 seconds apart", t5_min_seconds, 10, 0.0),
+    Claim(R_T5, "a rerun adds nothing", t5_rerun_added, 0, 0.0),
+    Claim(R_ROOT, "ten seconds between requests", t5_min_seconds, 10, 0.0),
     # --- track 6 ---
     Claim(R_T6, "r = -0.66", t6_profile_corr, -0.658, 0.01),
     Claim(R_T6, "4.1x", t6_strength_ratio, 4.114, 0.05),
@@ -475,6 +666,20 @@ REQUIRED_TEXT: list[tuple[str, str, str]] = [
     (R_T1, "conditioned on success", "the survivorship mechanism must stay stated"),
     (R_T1, "Berkeley Lab", "LBNL data attribution"),
     (R_T6, "CarbonCast", "CarbonCast data attribution"),
+    (R_T4, "COVID-EMDA", "track 4 LMP data attribution"),
+    (R_T4, "Switchbox", "track 4 capacity price attribution"),
+    (R_T4, "Day-ahead only", "track 4 has no real-time prices"),
+    (R_T4, "floor, not an estimate", "zonal concentration understates nodal concentration"),
+    (R_T4, "No forward forecast is published here", "track 4 must not drift into forecasting"),
+    (R_T4, "FERC-approved cap", "the last two capacity prices were administratively set"),
+    (R_T4, "corroborate rather than discover", "track 4 prior art: IMM State of the Market"),
+    (R_FIND, "State of the Market Report for PJM", "track 4 prior art: IMM congestion decomposition"),
+    (R_FIND, "Variable Resource Requirement curve", "track 4 prior art: capacity market design reviews"),
+    (R_T5, "Not validated against the real site", "track 5 has never read the real PA PUC site"),
+    (R_T5, "Not for filing deadlines or legal reliance", "track 5 personal-awareness disclaimer"),
+    (R_T5, "is invented", "track 5 fixture is synthetic"),
+    (R_T5, "never expands a title into a guess", "track 5 summaries are extractive only"),
+    (R_ROOT, "not for filing deadlines or legal reliance", "track 5 disclaimer in the root README"),
 ]
 
 # Scope language this work does not support. "proves" / "always" are the
@@ -483,7 +688,7 @@ REQUIRED_TEXT: list[tuple[str, str, str]] = [
 FORBIDDEN_TEXT: list[tuple[str, str]] = [
     ("proves that", "no result here is a proof; they are bounded empirical findings"),
     ("in every grid", "track 6 covers PJM only; the 13-region test lives in another repo"),
-    ("for the first time", "novelty claim; prior art exists for all four tracks"),
+    ("for the first time", "novelty claim; prior art exists for every study track"),
     ("we discovered", "novelty claim"),
     ("novel finding", "novelty claim"),
     ("guaranteed", "no guarantee is established by any track"),
