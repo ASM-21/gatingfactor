@@ -1,0 +1,23 @@
+{
+  "lmp_hours": 43080,
+  "lmp_zones": 20,
+  "median_congestion_share_of_basis": 0.8107774846209399,
+  "min_congestion_share_of_basis": 0.6101578817827,
+  "median_hours_for_half_congestion": 0.10465413184772517,
+  "median_top5pct_share": 0.34135986874806845,
+  "rank_rho_min": 0.8466165413533834,
+  "rank_rho_max": 0.9744360902255638,
+  "location_spread_per_mwh": 7.2313663436165285,
+  "location_mean_energy_per_mwh": 29.676092154131847,
+  "location_spread_share_of_energy": 0.24367650248753167,
+  "rpm_delivery_years": 10,
+  "rpm_years_with_zone_above_rto": 8,
+  "rpm_max_zone_ratio": 3.3278008298755184,
+  "backtest_targets": 9,
+  "backtest_scored_ranges": 6,
+  "backtest_ranges_containing_actual": 4,
+  "backtest_nominal_coverage": 0.8,
+  "backtest_worst_target_year": 2025,
+  "backtest_worst_persistence_ratio": 9.333333333333334,
+  "backtest_median_persistence_error_factor": 1.4649868151186638
+}

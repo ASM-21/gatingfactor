@@ -70,6 +70,8 @@ def sandbox(tmp_path: Path) -> Path:
         "interconnection-analytics",
         "hosting-capacity-sim",
         "tariff-explorer",
+        "pjm-market-tools",
+        "docket-tracker",
         "carbon-aware-der",
     ):
         (dest / track).mkdir(exist_ok=True)
