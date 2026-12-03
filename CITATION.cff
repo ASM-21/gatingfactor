@@ -11,6 +11,7 @@ authors:
     orcid: "https://orcid.org/0009-0004-8758-2687"
 repository-code: "https://github.com/ASM-21/gatingfactor"
 url: "https://github.com/ASM-21/gatingfactor"
+license: Apache-2.0
 abstract: >-
   Four independent empirical studies of distributed energy resource value in
   PJM and the wider US grid, converging on a single structural finding: what
