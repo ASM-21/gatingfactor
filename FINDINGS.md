@@ -37,8 +37,8 @@ as given is working on the wrong variable.
 These bound every number below. They are stated once here rather than repeated.
 
 1. **Region.** Tracks 1, 4 and 6 are PJM-specific in their headline numbers.
-   Track 1 reports all nine US balancing areas but the PPL and PJM cuts are
-   the ones emphasized. Nothing here establishes behavior in other RTOs.
+   Track 1 reports all nine US balancing areas but the PJM cut is the one
+   emphasized. Nothing here establishes behavior in other RTOs.
 2. **Synthetic models where stated.** Track 2's feeders and track 3's load
    shapes are parameterized archetypes, not measured circuits or metered
    customers. Their *relative* comparisons hold; their absolute levels do not
@@ -99,8 +99,6 @@ and `realtime_backtest()`.
 
 **Claim.** In PJM, **68.0%** of mature-cohort requests withdraw against
 **23.8%** completing. No region in the dataset completes more than 29%.
-PPL's own queue (**470 requests**, 49.5 GW) tracks the PJM pattern at
-**67.7%** withdrawal and **15.5%** completion, so it is not an outlier.
 
 **Scope.** Mature cohorts only: requests entering within 5 years of the record
 end are excluded, because they have not had time to resolve and their inclusion

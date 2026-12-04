@@ -74,9 +74,9 @@ def test_capacity_decrease_requests_are_flagged(raw):
     assert additions.sum() > 1_000_000  # over a TW of cumulative requests
 
 
-def test_ppl_is_present(raw):
-    """The utility this repo cares about most."""
-    assert (raw.utility == "PPL").sum() > 100
+def test_pjm_is_well_populated(raw):
+    """PJM is the region the headline numbers rest on."""
+    assert (raw.region == "PJM").sum() > 1000
 
 
 def test_project_id_round_trips_through_parquet(raw, tmp_path):

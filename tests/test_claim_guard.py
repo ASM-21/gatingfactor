@@ -231,11 +231,11 @@ def test_catches_named_utility(private_sandbox: Path):
     """The failure mode this check exists for.
 
     In a sibling repo, writing this check found a real problem: a track named
-    the author's employer five times as its worked example, inside a repo whose
+    one specific utility five times as its worked example, inside a repo whose
     README disclaims employer affiliation.
     """
     target = private_sandbox / "sometrack" / "analysis.py"
-    target.write_text('UTILITY = "PPL Electric"  # worked example\n')
+    target.write_text('UTILITY = "Met-Ed"  # worked example\n')
     result = run_private_guard(private_sandbox)
     assert result.returncode == 1
     assert "names a specific utility" in result.stdout

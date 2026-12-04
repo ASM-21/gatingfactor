@@ -144,18 +144,6 @@ def t1_pjm_completion() -> float:
     return float(100 * g.loc[g.region == "PJM", "completion_rate"].iloc[0])
 
 
-def t1_ppl_projects() -> float:
-    return float(_json("interconnection-analytics", "pjm_ppl_summary")["ppl_projects"])
-
-
-def t1_ppl_withdrawal() -> float:
-    return float(100 * _json("interconnection-analytics", "pjm_ppl_summary")["ppl_withdrawal_rate"])
-
-
-def t1_ppl_completion() -> float:
-    return float(100 * _json("interconnection-analytics", "pjm_ppl_summary")["ppl_completion_rate"])
-
-
 def t1_n_requests() -> float:
     return float(len(_parquet("interconnection-analytics", "resolved")))
 
@@ -520,9 +508,6 @@ CLAIMS: list[Claim] = [
     Claim(R_T1, "36,441", t1_n_requests, 36441, 0.0),
     Claim(R_T1, "68.0%", t1_pjm_withdrawal, 67.97, 0.05),
     Claim(R_T1, "23.8%", t1_pjm_completion, 23.79, 0.05),
-    Claim(R_T1, "470 requests", t1_ppl_projects, 470, 0.0),
-    Claim(R_T1, "67.7%", t1_ppl_withdrawal, 67.66, 0.05),
-    Claim(R_T1, "15.5%", t1_ppl_completion, 15.53, 0.05),
     Claim(R_FIND, "34.1%", t1_max_completion_pre2020, 34.11, 0.05),
     Claim(R_FIND, "38.4%", t1_max_completion_ceiling_pre2020, 38.37, 0.05),
     Claim(R_FIND, "1.55x to 2.06x", t1_backtest_min, 1.550, 0.005),

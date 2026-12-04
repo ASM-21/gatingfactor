@@ -124,10 +124,6 @@ offshore wind at 3.0%. Some of that is real project risk and some is that newer
 technologies are concentrated in recent cohorts, which the maturity filter
 mitigates but cannot fully remove.
 
-**PPL specifically:** 470 requests, 49.5 GW, 15.5% completion, 67.7%
-withdrawal. Close to the PJM-wide pattern, so PPL's queue is not an outlier in
-either direction.
-
 ## Method notes
 
 - **Cohort framing throughout.** Outcomes are never pooled across entry years.
