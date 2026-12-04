@@ -6,15 +6,13 @@ a claim about the contents, so it needs a check behind it rather than trust.
 
 Three scans:
 
-1. **Named utilities.** The author works in interconnection and tariff at a
-   Pennsylvania utility, and this repo analyzes interconnection screens and
-   PJM carbon signals. The adjacency has to be stated in the disclaimer and
+1. **Named utilities.** The author works at a utility, and this repo
+   analyzes interconnection screens and PJM carbon signals. The adjacency has to be stated in the disclaimer and
    absent from the analysis. A specific utility named as a worked example
    reads as insider framing even when every input is public.
 
-   Two exceptions are legitimate and allowlisted: `interconnection-analytics`
-   reports a PPL cut of the public LBNL dataset, where "PPL" is a value in a
-   public data file, and the disclaimer itself.
+   The disclaimer itself is allowlisted. No track reports a single-utility
+   cut; zone names inside public data files under data/ are not scanned.
 
 2. **Internal document markers.** Classification banners and the like.
 
@@ -39,6 +37,7 @@ SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv", "venv", "data", "ou
 UTILITY_NAMES = [
     "PPL Electric",
     "PPL Electric Utilities",
+    "PPL",
     "Met-Ed",
     "PECO",
     "PENELEC",
@@ -51,14 +50,7 @@ UTILITY_ALLOWLIST = {
     "README.md": "disclaimer language only",
     "NOTICE.md": "attribution",
     "NOTICE": "attribution",
-    "FINDINGS.md": "PPL cut of the public LBNL dataset",
-    "interconnection-analytics/README.md": "PPL cut of the public LBNL dataset",
-    "interconnection-analytics/iqueue/ingest.py": "PPL is a value in the public LBNL utility column",
-    "interconnection-analytics/iqueue/analysis.py": "PPL is a value in the public LBNL utility column",
-    "interconnection-analytics/run_analysis.py": "PPL cut of the public LBNL dataset",
-    "tests/test_interconnection_analytics.py": "asserts the public dataset contains PPL rows",
     "tools/check_no_private_data.py": "this file defines the patterns",
-    "tools/check_claims.py": "claim table references the PPL figures",
 }
 
 INTERNAL_MARKERS = [

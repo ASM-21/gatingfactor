@@ -188,20 +188,15 @@ def main() -> None:
     resources.to_csv(paths.output(TRACK, "by_resource.csv"), index=False)
     print(regions.round(3).to_string(index=False))
 
-    print("\n[pjm/ppl cut]")
+    print("\n[pjm cut]")
     pjm = resolved[resolved.region == "PJM"]
-    ppl = resolved[resolved.utility == "PPL"]
     cut = {
         "pjm_projects": int(len(pjm)),
         "pjm_completion_rate": float((pjm.outcome == "operational").mean()),
         "pjm_withdrawal_rate": float((pjm.outcome == "withdrawn").mean()),
         "pjm_total_mw": float(pjm.capacity_mw.sum()),
-        "ppl_projects": int(len(ppl)),
-        "ppl_completion_rate": float((ppl.outcome == "operational").mean()),
-        "ppl_withdrawal_rate": float((ppl.outcome == "withdrawn").mean()),
-        "ppl_total_mw": float(ppl.capacity_mw.sum()),
     }
-    paths.output(TRACK, "pjm_ppl_summary.json").write_text(json.dumps(cut, indent=2))
+    paths.output(TRACK, "pjm_summary.json").write_text(json.dumps(cut, indent=2))
     for k, v in cut.items():
         print(f"    {k:24s} {v:,.3f}" if isinstance(v, float) else f"    {k:24s} {v:,}")
 

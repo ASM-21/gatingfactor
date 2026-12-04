@@ -104,8 +104,7 @@ median, computed over completed projects, describes the minority that finished.
 Read before a cohort resolves, that median is also truncated: re-reading three
 fully resolved cohorts at earlier dates, it ran 1.55x to 2.06x low at the close
 of the entry window. Withdrawal is the modal outcome in every region: PJM sees
-68.0% withdraw against 23.8% completing, and PPL's own queue (470 requests,
-49.5 GW) tracks that closely at 67.7% and 15.5%. An earlier version reported a
+68.0% withdraw against 23.8% completing. An earlier version reported a
 5.2x understatement from a survival fit that treated withdrawals as censoring;
 it is retracted in FINDINGS.md.
 
