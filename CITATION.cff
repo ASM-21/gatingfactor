@@ -11,8 +11,9 @@ authors:
     orcid: "https://orcid.org/0009-0004-8758-2687"
 repository-code: "https://github.com/ASM-21/gatingfactor"
 url: "https://github.com/ASM-21/gatingfactor"
+license: Apache-2.0
 abstract: >-
-  Four independent empirical studies of distributed energy resource value in
+  Five independent empirical studies of distributed energy resource value in
   PJM and the wider US grid, converging on a single structural finding: what
   gates a DER project is the context it sits in, not the sophistication of the
   control layered on top. Track 1 shows, over 36,441 Berkeley Lab Queued Up
@@ -25,7 +26,10 @@ abstract: >-
   limit on synthetic distribution feeders modeled in pandapower. Track 3 shows
   that at equal revenue within customer class, the same rooftop solar customer
   is the best performer under time-of-use rates and the worst under a demand
-  charge, a 69 percentage point swing. Track 6 shows that optimizing battery
+  charge, a 69 percentage point swing. Track 4 shows that in the median PJM
+  load zone the largest 10.5% of hours carry half of all absolute congestion,
+  and that a history-only forecast of the capacity price missed the 2025/26
+  auction by 9.33x. Track 6 shows that optimizing battery
   and EV dispatch against PJM's published average carbon intensity increases
   marginal emissions on 359 of 364 days, because the average and marginal
   signals are anti-correlated across the day.
