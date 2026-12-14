@@ -1,6 +1,7 @@
 # gatingfactor
 
 [![CI](https://github.com/ASM-21/gatingfactor/actions/workflows/ci.yml/badge.svg)](https://github.com/ASM-21/gatingfactor/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/1423881639.svg)](https://zenodo.org/badge/latest-doi/1423881639)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Citation](https://img.shields.io/badge/cite-CITATION.cff-green.svg)](CITATION.cff)
 
