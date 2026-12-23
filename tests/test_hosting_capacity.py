@@ -267,3 +267,53 @@ def test_nodal_capacity_decreases_with_distance():
 @pytest.mark.parametrize("name", list(feeders.SPECS))
 def test_bisection_assumption_holds(name):
     assert hc.verify_monotonic(name, upper_mw=8.0, steps=20)
+
+
+# --- nodal stage cache --------------------------------------------------------
+
+
+def _run_analysis():
+    import importlib.util
+
+    path = REPO / "hosting-capacity-sim" / "run_analysis.py"
+    spec = importlib.util.spec_from_file_location("hcsim_run_analysis", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _nodal(feeders_and_rows):
+    import pandas as pd
+
+    return pd.DataFrame(
+        [
+            {"feeder": f, "volt_var": False, "bus": b, "distance_km": 0.1 * b, "hosting_capacity_mw": mw}
+            for f, b, mw in feeders_and_rows
+        ]
+    )
+
+
+def test_full_nodal_rerun_replaces_cache_instead_of_appending():
+    """Rerunning every feeder must not duplicate the cached rows (it doubled them before)."""
+    ra = _run_analysis()
+    prior = _nodal([("rural", 1, 2.0), ("urban", 1, 5.0)])
+    fresh = _nodal([("rural", 1, 2.0), ("urban", 1, 5.0)])
+    merged = ra.merge_nodal(prior, fresh, None)
+    assert len(merged) == len(fresh)
+    assert not merged.duplicated().any()
+
+
+def test_single_feeder_nodal_rerun_keeps_other_feeders():
+    ra = _run_analysis()
+    prior = _nodal([("rural", 1, 2.0), ("urban", 1, 5.0)])
+    fresh = _nodal([("rural", 1, 2.5)])
+    merged = ra.merge_nodal(prior, fresh, "rural")
+    assert sorted(merged.feeder) == ["rural", "urban"]
+    assert merged.loc[merged.feeder == "rural", "hosting_capacity_mw"].tolist() == [2.5]
+
+
+def test_committed_nodal_table_has_no_duplicate_rows():
+    import pandas as pd
+
+    nodal = pd.read_parquet(REPO / "data" / "processed" / "hosting-capacity-sim" / "nodal_hosting_capacity.parquet")
+    assert not nodal.duplicated(subset=["feeder", "volt_var", "bus"]).any()

@@ -76,6 +76,19 @@ def build_nodal(tol_mw: float, only: str | None = None) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def merge_nodal(prior: pd.DataFrame | None, fresh: pd.DataFrame, feeder: str | None) -> pd.DataFrame:
+    """Combine a fresh nodal run with the cached table.
+
+    A run restricted to one feeder replaces only that feeder's rows and keeps the
+    others from the cache. A full run replaces the whole table; appending it to the
+    cache would duplicate every row on each rerun.
+    """
+    if prior is None or feeder is None:
+        return fresh.reset_index(drop=True)
+    kept = prior[prior.feeder != feeder]
+    return pd.concat([kept, fresh], ignore_index=True)
+
+
 def build_sweeps() -> pd.DataFrame:
     rows = []
     caps = {"rural": 3.0, "suburban": 8.0, "urban": 20.0}
@@ -273,11 +286,9 @@ def main() -> None:
         fresh = build_nodal(tol_mw=0.05, only=args.feeder)
         try:
             prior = io.read_processed(TRACK, "nodal_hosting_capacity")
-            if args.feeder:
-                prior = prior[prior.feeder != args.feeder]
-            nodal = pd.concat([prior, fresh], ignore_index=True)
         except FileNotFoundError:
-            nodal = fresh
+            prior = None
+        nodal = merge_nodal(prior, fresh, args.feeder)
         io.write_processed(nodal, TRACK, "nodal_hosting_capacity")
         nodal.to_csv(paths.output(TRACK, "nodal_hosting_capacity.csv"), index=False)
 
