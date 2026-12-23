@@ -1,4 +1,4 @@
-# Exact versions of the last full green run (2026-10-17, 117 tests).
+# Exact versions of the last full green run (2026-12-23, 194 tests, 235 claim checks).
 # Use this if requirements.txt resolves to something that misbehaves.
 numpy==2.4.6
 pandas==2.3.3

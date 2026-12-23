@@ -43,7 +43,7 @@ Full numbered argument with scope conditions and falsification criteria:
 ```bash
 pip install -r requirements.txt
 make test                       # 194 tests
-make claims                     # 245 prose checks, recomputed from results
+make claims                     # 235 prose checks, recomputed from results
 make report                     # regenerate every figure and table
 make dashboard                  # tariff-explorer Streamlit app
 ```
