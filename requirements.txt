@@ -3,7 +3,7 @@
 # The pulp bound is load-bearing, not cosmetic: PuLP 4.0 is a rustcore
 # rewrite that removed LpVariable.dicts and PULP_CBC_CMD and ships no
 # bundled solver. Installing it silently breaks every MILP in
-# carbon-aware-der. See docs/REPRODUCING.md.
+# carbon-aware-der. See the Quickstart section of README.md.
 
 # Core
 numpy>=1.26,<3
